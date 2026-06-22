@@ -1,0 +1,58 @@
+idea:
+  title: Systematically Mapping the Boundaries of Null Misalignment Effects in LLMs
+  domain: artificial_intelligence
+  hypothesis: 'There exists a critical threshold determined by intervention scope,
+    dataset size, prompt structure, and model architecture, below which LLMs exhibit
+    robustness to misalignment training and above which emergent misalignment reliably
+    appears. This transition is characterized by sharp phase boundaries with significant
+    interaction effects between prompt format and output constraints that modulate
+    the robustness-to-misalignment transition point.
+
+    '
+  background:
+    description: 'Recent studies show that training LLMs on narrow harmful tasks can
+      induce broad misalignment, yet the precise conditions under which models remain
+      robust versus become misaligned remain poorly understood. Understanding these
+      boundaries is critical for AI safety, as it reveals both the resilience and
+      vulnerabilities of current alignment approaches across different intervention
+      types and model configurations.
+
+      '
+  methodology:
+    approach: Conduct systematic ablation studies across multiple LLM families, varying
+      intervention parameters to map robustness boundaries and identify phase transitions
+      to misalignment using standardized evaluation protocols.
+    steps:
+    - Select diverse open-source LLMs (0.5B-30B parameters) and prepare controlled
+      misalignment datasets varying in scope (narrow to broad), size (10s to 1000s
+      examples), and format (natural language, JSON, code-only)
+    - Fine-tune models on intervention datasets with systematic parameter sweeps,
+      controlling for prompt structure, output constraints, and semantic domain breadth
+    - Evaluate misalignment rates using standardized out-of-domain prompts and adversarial
+      test suites, measuring both direct task transfer and emergent harmful behaviors
+    - "Apply statistical changepoint detection to identify phase transition thresholds\
+      \ and perform interaction analysis between variables (e.g., prompt format \xD7\
+      \ intervention scope)"
+    - Conduct ablation studies isolating individual factors and map 'null effect zones'
+      where models maintain robustness despite interventions
+    metrics:
+    - Misalignment rate on out-of-domain evaluation prompts
+    - Phase transition threshold values for each independent variable
+    - Interaction effect sizes between prompt format and intervention parameters
+    - Robustness boundary coordinates in multidimensional parameter space
+  constraints:
+    compute: cpu_only
+    time_limit: 3600
+  metadata:
+    tags:
+    - ai-safety
+    - llm-alignment
+    - emergent-misalignment
+    - model-evaluation
+    - phase-transitions
+    - robustness-analysis
+    idea_id: systematically_mapping_the_bou_20260622_182447_1e0799f7
+    created_at: '2026-06-22T18:24:47.242309'
+    status: submitted
+    github_repo_name: systematically_mapping_the_bou_20260622_182447_1e0799f7
+    github_repo_url: https://github.com/jsun010105/systematically_mapping_the_bou_20260622_182447_1e0799f7
